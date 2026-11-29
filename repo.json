@@ -2,9 +2,9 @@
   {
     "Author": "junegob",
     "Name": "No More Crafting Noises",
-    "Description": "Automatically filters mapped crafting sound effects classified as Other, while leaving Player-category sounds alone. Uses version-sensitive game hooks; review the project README and custom-repository source before installing.",
+    "Description": "Automatically filters mapped crafting sound effects classified as Other, while leaving Player-category sounds alone. Uses version-sensitive game hooks",
     "InternalName": "NoMoreCraftingNoises",
-    "AssemblyVersion": "0.1.0.2",
+    "AssemblyVersion": "0.1.2.0",
     "RepoUrl": "https://github.com/junegob/NoMoreCraftingNoises",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
@@ -13,6 +13,6 @@
     "IsTestingExclusive": false,
     "DownloadLinkInstall": "https://github.com/junegob/NoMoreCraftingNoises/releases/latest/download/NoMoreCraftingNoises.zip",
     "DownloadLinkUpdate": "https://github.com/junegob/NoMoreCraftingNoises/releases/latest/download/NoMoreCraftingNoises.zip",
-    "LastUpdate": "1792692621"
+    "LastUpdate": "1795987290"
   }
 ]

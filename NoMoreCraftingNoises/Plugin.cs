@@ -17,9 +17,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
     [PluginService] internal static IDataManager DataManager { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
-    [PluginService] internal static ISigScanner SigScanner { get; private set; } = null!;
     [PluginService] internal static IGameInteropProvider GameInteropProvider { get; private set; } = null!;
-    [PluginService] internal static IFramework Framework { get; private set; } = null!;
 
     private const string CommandName = "/craftnoise";
 
@@ -31,7 +29,9 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         var mappingsPath = Path.Combine(PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty, "mappings.json");
-        SoundDiagnostics = new SoundPathDiagnostics(SigScanner, GameInteropProvider, Framework, Log, mappingsPath);
+        var noSoundPath = Path.Combine(PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty, "nosound.scd");
+        var sessionsPath = Path.Combine(PluginInterface.GetPluginConfigDirectory(), "sessions");
+        SoundDiagnostics = new SoundPathDiagnostics(GameInteropProvider, Log, mappingsPath, noSoundPath, sessionsPath);
         SoundDiagnostics.Enable();
 
         MainWindow = new MainWindow(this);
