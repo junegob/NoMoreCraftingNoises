@@ -24,14 +24,6 @@ namespace NoMoreCraftingNoises;
 /// </summary>
 internal sealed unsafe class SoundPathDiagnostics : IDisposable
 {
-    /// <summary>
-    /// Game build the hooks and the FFXIVClientStructs layouts were verified against.
-    /// Dalamud only invalidates plugins when its own API level changes, not on every
-    /// game patch, so a stale build would keep loading with stale offsets. Refuse to
-    /// touch sound data unless the running game matches this build.
-    /// </summary>
-    private const string SupportedGameVersion = "2026.11.03.0000.0000";
-
     private const int MaxCapturedEntries = 500;
     private const int MaxTraceEntries = 20000;
     private const int MaxInternalTraceEntries = 5000;
@@ -661,15 +653,6 @@ internal sealed unsafe class SoundPathDiagnostics : IDisposable
     {
         if (filterEnabled)
             return true;
-
-        if (GameVersion != "unknown" && !string.Equals(GameVersion, SupportedGameVersion, StringComparison.OrdinalIgnoreCase))
-        {
-            StatusMessage =
-                $"The filter is disabled because the game build is {GameVersion}, but this plugin was verified against {SupportedGameVersion}. " +
-                "Update the plugin after the game patch.";
-            log.Warning(StatusMessage);
-            return false;
-        }
 
         if (GameVersion == "unknown")
             log.Warning("Could not read ffxivgame.ver; enabling sound hooks without a game build check.");
