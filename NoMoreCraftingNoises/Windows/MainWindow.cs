@@ -41,7 +41,7 @@ public class MainWindow : Window, IDisposable
         ImGui.SameLine();
         ImGui.TextDisabled($"game {plugin.SoundDiagnostics.GameVersion}");
 
-        ImGui.TextWrapped("The filter mutes mapped crafting-specific sounds classified as Other at the moment the game starts them, so they never reach the mixer. Shared banks such as se_vfx_common.scd are excluded because they contain unrelated effects such as pets and combat. Player-category sounds are left alone.");
+        ImGui.TextWrapped("The filter mutes mapped crafting-specific sounds from party members and other nearby characters at the moment the game starts them, so they never reach the mixer. Shared banks such as se_vfx_common.scd are excluded because they contain unrelated effects such as pets and combat. Sounds classified as Player are left alone.");
         if (!filterEnabled)
             ImGui.TextWrapped(plugin.SoundDiagnostics.StatusMessage ?? "The filter could not start. Check the plugin log for signature or hook errors.");
 
@@ -67,7 +67,6 @@ public class MainWindow : Window, IDisposable
         var suppressedSounds = plugin.SoundDiagnostics.SuppressedSounds;
         var internalBankIndices = plugin.SoundDiagnostics.InternalBankIndices;
         var internalTrace = plugin.SoundDiagnostics.InternalTrace;
-        var playTrace = plugin.SoundDiagnostics.PlayTrace;
         ImGui.SameLine();
         if (ImGui.Button("Copy report"))
             ImGui.SetClipboardText(string.Join(Environment.NewLine, plugin.SoundDiagnostics.BuildReport(sessionLabel)));
@@ -95,7 +94,8 @@ public class MainWindow : Window, IDisposable
         if (!report.Success)
             return;
 
-        if (capturedPaths.Count == 0 && capturedCategories.Count == 0 && suppressedSounds.Count == 0 && playTrace.Count == 0)
+        if (capturedPaths.Count == 0 && capturedCategories.Count == 0 && suppressedSounds.Count == 0
+            && internalBankIndices.Count == 0 && internalTrace.Count == 0)
         {
             ImGui.TextDisabled("No matching sound activity captured yet.");
             return;
@@ -128,14 +128,6 @@ public class MainWindow : Window, IDisposable
             ImGui.Spacing();
             ImGui.Text("Internal trace (last 50)");
             foreach (var line in internalTrace.TakeLast(50))
-                ImGui.TextUnformatted(line);
-        }
-
-        if (playTrace.Count > 0)
-        {
-            ImGui.Spacing();
-            ImGui.Text("Play trace (chronological, last 100)");
-            foreach (var line in playTrace.TakeLast(100))
                 ImGui.TextUnformatted(line);
         }
     }

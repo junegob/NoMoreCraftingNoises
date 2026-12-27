@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.2.1</Version>
+    <Version>0.1.3.0</Version>
     <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
     <Author>junegob</Author>
     <Name>No More Crafting Noises</Name>
     <Punchline>Reduce nearby crafting sounds</Punchline>
-    <Description>Automatically filters mapped crafting sound effects classified as Other, while leaving Player-category sounds alone.</Description>
+    <Description>Automatically filters mapped crafting sound effects classified as Party or Other, while leaving Player-category sounds alone.</Description>
     <RepoUrl>https://github.com/junegob/NoMoreCraftingNoises</RepoUrl>
     <Tags>plugin;crafters;crafting;sound</Tags>
   </PropertyGroup>

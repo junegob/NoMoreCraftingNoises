@@ -2,9 +2,10 @@
   {
     "Author": "junegob",
     "Name": "No More Crafting Noises",
-    "Description": "Automatically filters mapped crafting sound effects classified as Other, while leaving Player-category sounds alone. Uses version-sensitive game hooks",
+    "Description": "Automatically filters mapped crafting sound effects classified as Party or Other, while leaving Player-category sounds alone. Uses version-sensitive game hooks",
     "InternalName": "NoMoreCraftingNoises",
-    "AssemblyVersion": "0.1.2.1",
+    "AssemblyVersion": "0.1.3.0",
+    "Changelog": "Party members' crafting sounds are now muted too. Fixed the filter status and diagnostics, and reduced the risk of a crash when unloading.",
     "RepoUrl": "https://github.com/junegob/NoMoreCraftingNoises",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
@@ -13,6 +14,6 @@
     "IsTestingExclusive": false,
     "DownloadLinkInstall": "https://github.com/junegob/NoMoreCraftingNoises/releases/latest/download/NoMoreCraftingNoises.zip",
     "DownloadLinkUpdate": "https://github.com/junegob/NoMoreCraftingNoises/releases/latest/download/NoMoreCraftingNoises.zip",
-    "LastUpdate": "1796388511"
+    "LastUpdate": "1798405192"
   }
 ]
